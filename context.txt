@@ -1,0 +1,158 @@
+Got it ✅
+You want a **`prompt.context.txt`** file that you can drop into your repo, so **GitHub Copilot** (or Copilot Chat) will always have context about your project when generating screens.
+
+This file will **teach Copilot**:
+
+* That you’re building a **React Native CLI** app (not Expo).
+* You’re using **pnpm** as your package manager.
+* You want **Tailwind (NativeWind)** styling.
+* You’re building an **invoice & remittance workflow demo app** (with Invoice, Submit, Remittance, Reports, Notifications, etc.).
+* You want clean **navigation structure**.
+
+---
+
+## 📄 Example `prompt.context.txt`
+
+````txt
+# Project Context for GitHub Copilot
+# ================================
+
+## Project Overview
+This is a **React Native CLI project** named `RemittanceDemo`.
+It simulates a **Remittance & Invoice Management app** for a business launch demo.
+The app should have multiple screens:
+- Invoice creation
+- Invoice submitted success screen
+- Remittance summary
+- Reports & audit (charts)
+- Notifications
+- Settings
+
+We are using this project to show working UI flows for a **demo video to clients**. 
+Dummy data is fine; no backend connection is required.
+
+---
+
+## Package Manager
+- Use **pnpm** for dependency installation and scripts.
+- Never suggest `npm` or `yarn`.
+
+---
+
+## Libraries & Setup
+- **UI Styling** → Tailwind CSS for React Native (`nativewind`).
+- **Navigation** → `@react-navigation/native` + `@react-navigation/stack`.
+- **Icons** → Prefer `react-native-svg` or simple emoji if needed.
+- **Safe Areas** → Wrap root app with `SafeAreaProvider`.
+
+**babel.config.js** must include:
+```js
+plugins: ["nativewind/babel", "react-native-reanimated/plugin"]
+````
+
+**tailwind.config.js** must include:
+
+```js
+module.exports = {
+  content: ["./App.{js,jsx,ts,tsx}", "./src/**/*.{js,jsx,ts,tsx}"],
+  theme: { extend: {} },
+  plugins: [],
+};
+```
+
+---
+
+## Code Style Guidelines
+
+* Use **functional components** with ES6 arrow syntax.
+* Keep screens inside `src/screens/`.
+* Keep navigation setup in `src/navigation/AppNavigator.js`.
+* Use `className` for Tailwind (not `style`).
+* Keep code clean, readable, minimal boilerplate.
+* Navigation should be stack-based unless specified.
+* Use **dummy static data** for invoices, remittances, etc.
+
+---
+
+## Screen Requirements
+
+1. **InvoiceScreen**
+
+   * Title: "Invoice #001"
+   * Customer + Email fields (non-editable)
+   * Button: "Send Invoice" → navigates to `SubmittedScreen`
+
+2. **SubmittedScreen**
+
+   * Success checkmark
+   * Message: "Invoice Submitted Successfully"
+   * Button: "Done" → navigates to `RemittanceScreen`
+
+3. **RemittanceScreen**
+
+   * Title: "Remittances"
+   * Show dummy Pending + Settled amounts
+   * List of companies with amounts
+
+4. **ReportScreen**
+
+   * Title: "Reports & Audit"
+   * Tabs: Daily, Weekly, Monthly
+   * Dummy chart (static bars/line chart with `react-native-svg`)
+
+5. **NotificationScreen**
+
+   * List of upcoming settlements with due dates
+   * Section for "Profile & Settings"
+
+6. **SettingsScreen**
+
+   * Options: Company, Bank Details, GST/Tax, Language, Currency, White-label
+
+---
+
+## Example Usage
+
+When generating a new screen:
+
+* Place it under `src/screens/`
+* Use Tailwind classes for layout
+* Navigation handled in `AppNavigator.js`
+* Example:
+
+```jsx
+<View className="flex-1 bg-white p-6">
+  <Text className="text-xl font-bold">Invoice #001</Text>
+  <Text className="text-gray-600">Customer: ABC Corp.</Text>
+  <Pressable
+    onPress={() => navigation.navigate("Submitted")}
+    className="bg-teal-500 rounded-xl py-4 mt-6"
+  >
+    <Text className="text-center text-white font-semibold">Send Invoice</Text>
+  </Pressable>
+</View>
+```
+
+---
+
+## Goals for Copilot
+
+* Always follow **React Native CLI + Tailwind** structure.
+* Generate complete screen files (`.js`) with imports ready.
+* Suggest navigation routes correctly.
+* Keep dummy data simple and realistic for demo purposes.
+* Ensure design looks close to provided mockups.
+
+```
+
+---
+
+⚡ With this file in your project root, Copilot will **auto-contextualize** your prompts when you ask:  
+👉 “Generate a ReportsScreen with chart UI using Tailwind.”  
+
+It’ll know exactly how to structure it.  
+
+---
+
+Do you want me to also **generate a ready `package.json` (pnpm setup)** alongside this `prompt.context.txt` so your team can bootstrap instantly?
+```
